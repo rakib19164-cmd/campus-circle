@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <title>Campus Circle | Student Marketplace & Campus Resale Platform</title>
+  
+  <meta name="description" content="Campus Circle is a dedicated student marketplace where university students buy and sell textbooks, calculators, hostel room essentials, cycles, and gadgets safely on campus.">
+  <meta name="theme-color" content="#1e40af">
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <aside class="top-notice">
+    <span>🎓 <strong>Semester Exchange is Live:</strong> Save up to 70% on textbooks and hostel room gear!</span>
+    <a href="#marketplace">Browse Deals &rarr;</a>
+  </aside>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      
+      <!-- Left: Brand Logo & Campus Selector -->
+      <div class="nav-left">
+        <a href="#" class="brand-logo" aria-label="Campus Circle Home">
+          <img src="images/logo.png?v=2" alt="CampusCircle Bangladesh" class="brand-logo-img">
+        </a>
+
+        <!-- Campus / College Selector with All Bangladesh Universities -->
+        <div class="campus-selector-wrapper">
+          <i class="fa-solid fa-location-dot"></i>
+          <select id="campusFilterSelect" aria-label="Select Campus">
+            <option value="all">🎓 All Campuses (Bangladesh)</option>
+            <optgroup label="🏛️ Public Universities (সরকারি বিশ্ববিদ্যালয়)">
+              <option value="Dhaka University">University of Dhaka (DU)</option>
+              <option value="BUET">BUET (Bangladesh Univ of Eng & Tech)</option>
+              <option value="Jahangirnagar University">Jahangirnagar University (JU)</option>
+              <option value="Rajshahi University">University of Rajshahi (RU)</option>
+              <option value="Chittagong University">University of Chittagong (CU)</option>
+              <option value="SUST">Shahjalal Univ of Science & Tech (SUST)</option>
+              <option value="KUET">Khulna Univ of Eng & Tech (KUET)</option>
+              <option value="RUET">Rajshahi Univ of Eng & Tech (RUET)</option>
+              <option value="CUET">Chittagong Univ of Eng & Tech (CUET)</option>
+              <option value="DUET">Dhaka Univ of Eng & Tech (DUET)</option>
+              <option value="MIST">Military Institute of Science & Tech (MIST)</option>
+              <option value="BUP">Bangladesh Univ of Professionals (BUP)</option>
+              <option value="Jagannath University">Jagannath University (JnU)</option>
+              <option value="Khulna University">Khulna University (KU)</option>
+              <option value="BAU">Bangladesh Agricultural Univ (BAU)</option>
+              <option value="Comilla University">Comilla University (CoU)</option>
+              <option value="Barishal University">University of Barishal (BU)</option>
+              <option value="Islamic University">Islamic University, Kushtia (IU)</option>
+              <option value="Begum Rokeya University">Begum Rokeya University (BRUR)</option>
+              <option value="JUST">Jashore Univ of Science & Tech (JUST)</option>
+              <option value="PSTU">Patuakhali Science & Tech Univ (PSTU)</option>
+              <option value="HSTU">Hajee Mohammad Danesh UST (HSTU)</option>
+              <option value="MBSTU">Mawlana Bhashani Science & Tech (MBSTU)</option>
+              <option value="NSTU">Noakhali Science & Tech Univ (NSTU)</option>
+              <option value="BSMRSTU">Gopalganj Univ of Science & Tech (BSMRSTU)</option>
+              <option value="BUTEX">Bangladesh Univ of Textiles (BUTEX)</option>
+            </optgroup>
+            <optgroup label="🏢 Private Universities (বেসরকারি বিশ্ববিদ্যালয়)">
+              <option value="North South University">North South University (NSU)</option>
+              <option value="BRAC University">BRAC University (BRACU)</option>
+              <option value="AIUB">American International Univ - Bangladesh (AIUB)</option>
+              <option value="UIU">United International University (UIU)</option>
+              <option value="IUB">Independent University, Bangladesh (IUB)</option>
+              <option value="East West University">East West University (EWU)</option>
+              <option value="AUST">Ahsanullah Univ of Science & Tech (AUST)</option>
+              <option value="Daffodil International">Daffodil International Univ (DIU)</option>
+              <option value="ULAB">Univ of Liberal Arts Bangladesh (ULAB)</option>
+              <option value="Green University">Green University of Bangladesh (GUB)</option>
+              <option value="Premier University">Premier University, Chittagong</option>
+              <option value="Southeast University">Southeast University (SEU)</option>
+              <option value="Stamford University">Stamford University Bangladesh</option>
+              <option value="State University">State University of Bangladesh (SUB)</option>
+              <option value="Eastern University">Eastern University</option>
+              <option value="Dhaka International Univ">Dhaka International University (DIU)</option>
+              <option value="Northern University">Northern University Bangladesh</option>
+              <option value="IUBAT">IUBAT International University</option>
+              <option value="University of Asia Pacific">Univ of Asia Pacific (UAP)</option>
+              <option value="City University">City University</option>
+              <option value="Primeasia University">Primeasia University</option>
+              <option value="Port City International">Port City International Univ (PCIU)</option>
+              <option value="Canadian University">Canadian University of Bangladesh</option>
+            </optgroup>
+            <optgroup label="🏥 Medical Colleges (মেডিকেল কলেজ)">
+              <option value="Dhaka Medical College">Dhaka Medical College (DMC)</option>
+              <option value="Sir Salimullah Medical College">Sir Salimullah Medical College (SSMC)</option>
+              <option value="Shaheed Suhrawardy Medical">Shaheed Suhrawardy Medical College</option>
+              <option value="Mymensingh Medical College">Mymensingh Medical College (MMC)</option>
+              <option value="Chittagong Medical College">Chittagong Medical College (CMC)</option>
+              <option value="Rajshahi Medical College">Rajshahi Medical College (RMC)</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <!-- Center: Navigation Links (Donate & Free Section replacing How It Works) -->
+      <nav class="nav-center">
+        <ul class="nav-links">
+          <li><a href="#marketplace" class="nav-link active"><i class="fa-solid fa-store"></i> Marketplace</a></li>
+          <li><a href="#donate" class="nav-link"><i class="fa-solid fa-hand-holding-heart" style="color: #ec4899;"></i> Donate & Free</a></li>
+          <li><a href="#requests" class="nav-link"><i class="fa-solid fa-clipboard-question"></i> Wanted Board</a></li>
+          <li><a href="#admin-dashboard" class="nav-link" id="openAdminBtn"><i class="fa-solid fa-user-shield" style="color: var(--primary);"></i> Admin <span class="admin-pending-badge" id="adminPendingBadge" style="display: none;">0</span></a></li>
+        </ul>
+      </nav>
+
+      <!-- Right: Action Buttons (Auth Buttons + Sell Button) -->
+      <div class="nav-actions">
+        <!-- Auth Container (Dynamic: Sign In/Up or User Profile) -->
+        <div id="navAuthContainer" style="display: flex; align-items: center; gap: 0.5rem;">
+          <button type="button" class="btn-auth-text" id="openSignInBtn">Sign In</button>
+          <button type="button" class="btn-auth-pill" id="openSignUpBtn">Sign Up</button>
+        </div>
+
+        <!-- Post an Ad / Sell Button -->
+        <button class="btn-sell" id="openSellModalBtn">
+          <i class="fa-solid fa-plus"></i>
+          <span>Post Listing</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Off-Canvas Drawer (Positioned outside header to avoid stacking context & horizontal scroll issues) -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <img src="images/logo.png?v=2" alt="CampusCircle" style="height: 30px; width: auto; object-fit: contain;">
+      </div>
+      <button class="drawer-close-btn" id="closeDrawerBtn" aria-label="Close Menu">&times;</button>
+    </div>
+    
+    <!-- Drawer Auth Area -->
+    <div id="drawerAuthContainer" style="padding-bottom: 1.25rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-color);">
+      <div style="display: flex; gap: 0.5rem;">
+        <button type="button" class="btn-auth-text" id="drawerSignInBtn" style="flex: 1; text-align: center; border: 1px solid var(--border-color);">Sign In</button>
+        <button type="button" class="btn-auth-pill" id="drawerSignUpBtn" style="flex: 1; text-align: center;">Sign Up</button>
+      </div>
+    </div>
+
+    <div class="drawer-campus">
+      <label for="mobileCampusSelect"><i class="fa-solid fa-location-dot"></i> Select Your Campus:</label>
+      <select id="mobileCampusSelect" class="form-control" style="margin-top: 0.35rem;">
+        <!-- Dynamically cloned or mirrors campusFilterSelect -->
+      </select>
+    </div>
+    <ul class="drawer-links">
+      <li><a href="#marketplace" class="drawer-link active"><i class="fa-solid fa-store"></i> Marketplace</a></li>
+      <li><a href="#donate" class="drawer-link"><i class="fa-solid fa-hand-holding-heart" style="color: #ec4899;"></i> Donate & Free</a></li>
+      <li><a href="#requests" class="drawer-link"><i class="fa-solid fa-clipboard-question"></i> Wanted Board</a></li>
+      <li><a href="#admin-dashboard" class="drawer-link" id="drawerAdminBtn"><i class="fa-solid fa-user-shield" style="color: var(--primary);"></i> Admin Dashboard <span class="admin-pending-badge" id="drawerAdminPendingBadge" style="display: none; margin-left: auto;">0</span></a></li>
+    </ul>
+    <div class="drawer-footer">
+      <button class="btn-sell" id="drawerSellBtn" style="width: 100%; justify-content: center;">
+        <i class="fa-solid fa-plus"></i>
+        <span>Post a Listing</span>
+      </button>
+    </div>
+  </div>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <!-- Hero Section with Bangladesh Landmarks Auto-Scroll Background -->
+  <section class="hero-section">
+    <!-- Auto-scrolling Landmarks Background Carousel -->
+    <div class="hero-bg-slider" id="heroBgSlider">
+      <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1609137144813-7d9921338f24?auto=format&fit=crop&w=1600&q=80');" data-landmark="Curzon Hall, University of Dhaka"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1585123388867-3bfe6dd4bdbf?auto=format&fit=crop&w=1600&q=80');" data-landmark="Jatiya Sangsad Bhaban, Bangladesh"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1596401057633-54a8fe8ef647?auto=format&fit=crop&w=1600&q=80');" data-landmark="Lalbagh Fort Heritage, Old Dhaka"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1628084042861-12ec3d038ba9?auto=format&fit=crop&w=1600&q=80');" data-landmark="Historic Ahsan Manzil, Dhaka"></div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <div class="hero-pill-dark">
+        <span class="landmark-tag" id="heroLandmarkTag"><i class="fa-solid fa-landmark"></i> Curzon Hall, University of Dhaka</span>
+        <span class="divider">•</span>
+        <span><i class="fa-solid fa-circle-check" style="color: #10b981;"></i> Verified Student Network</span>
+      </div>
+
+      <h1 class="hero-title-dark">
+        Buy, Sell & Donate Campus Essentials <br>
+        <span class="hero-gradient-text">Across Bangladesh Universities</span>
+      </h1>
+
+      <p class="hero-desc-dark">
+        The trusted student marketplace made for college life in Bangladesh. Save money on textbooks, scientific calculators, hostel appliances, cycles, and free donated gear from peers living right in your dorm.
+      </p>
+
+      <!-- Live Search Box with High Contrast -->
+      <div class="search-box-container search-box-elevated">
+        <div class="search-input-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Search books, calculators, bicycles, coolers, lamps..." autocomplete="off">
+        </div>
+        <div class="category-dropdown">
+          <select id="heroCategorySelect" aria-label="Filter by Category">
+            <option value="all">All Categories</option>
+            <option value="books">Books & Notes</option>
+            <option value="electronics">Electronics & Gadgets</option>
+            <option value="cycles">Bicycles & Mobility</option>
+            <option value="hostel">Hostel & Room Decor</option>
+            <option value="stationery">Lab Tools & Stationery</option>
+          </select>
+        </div>
+        <button class="search-btn" id="heroSearchBtn">Search</button>
+      </div>
+
+      <!-- Clean Container-Aligned Trust Strip (Replaces awkward overflow cards) -->
+      <div class="hero-trust-strip">
+        <div class="trust-strip-item"><i class="fa-solid fa-shield-halved" style="color: #10b981;"></i> <span>100% Student Verified</span></div>
+        <span class="dot-separator">•</span>
+        <div class="trust-strip-item"><i class="fa-solid fa-hand-holding-dollar" style="color: #38bdf8;"></i> <span>0% Commission (Free)</span></div>
+        <span class="dot-separator">•</span>
+        <div class="trust-strip-item"><i class="fa-solid fa-people-carry-box" style="color: #fbbf24;"></i> <span>Hand-to-Hand Campus Pickup</span></div>
+        <span class="dot-separator">•</span>
+        <div class="trust-strip-item"><i class="fa-brands fa-whatsapp" style="color: #4ade80;"></i> <span>Direct WhatsApp Chat</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Category Pills Navigation -->
+  <section class="categories-section">
+    <div class="container">
+      <div class="category-pills" id="categoryPills">
+        <button class="cat-pill active" data-category="all">
+          <i class="fa-solid fa-border-all"></i> All Items
+        </button>
+        <button class="cat-pill" data-category="books">
+          <i class="fa-solid fa-book"></i> Books & Notes
+        </button>
+        <button class="cat-pill" data-category="electronics">
+          <i class="fa-solid fa-laptop"></i> Electronics & Gadgets
+        </button>
+        <button class="cat-pill" data-category="cycles">
+          <i class="fa-solid fa-bicycle"></i> Cycles & Mobility
+        </button>
+        <button class="cat-pill" data-category="hostel">
+          <i class="fa-solid fa-bed"></i> Hostel & Room Living
+        </button>
+        <button class="cat-pill" data-category="stationery">
+          <i class="fa-solid fa-compass-drafting"></i> Lab & Stationery
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Marketplace Section -->
+  <main class="main-section" id="marketplace">
+    <div class="container">
+      
+      <!-- Section Controls -->
+      <div class="section-header">
+        <div class="section-title">
+          <span>Campus Marketplace</span>
+          <span class="count-badge" id="productCountBadge">0 Items</span>
+        </div>
+
+        <div class="sort-and-filter">
+          <label for="sortSelect" style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Sort By:</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="newest">Latest Listings</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="productsGrid">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Campus Donation Corner (100% Free Items Section - Replaces How It Works) -->
+  <section class="donate-section" id="donate">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="hero-pill" style="background: #fdf2f8; color: #db2777; border-color: #fbcfe8; margin-bottom: 0.5rem;">
+            <i class="fa-solid fa-hand-holding-heart"></i> 100% Free Student Giving
+          </div>
+          <h2 class="section-title">
+            <i class="fa-solid fa-gift" style="color: #ec4899;"></i>
+            <span>Campus Donation Corner (Free Items)</span>
+          </h2>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">
+            Senior students, hall residents, and alumni donating books, lab gear, drafters, and appliances for juniors at ৳0. Log in to claim a free item!
+          </p>
+        </div>
+        <button class="btn-sell" id="openDonateModalBtn" style="background: linear-gradient(135deg, #db2777, #be185d);">
+          <i class="fa-solid fa-plus"></i> Donate an Item (Free)
+        </button>
+      </div>
+
+      <!-- Donated Items Grid -->
+      <div class="donations-grid" id="donationsGrid">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Student Wanted Board / Requests Section -->
+  <section class="requests-section" id="requests">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <i class="fa-solid fa-clipboard-list" style="color: var(--primary);"></i>
+            <span>Student Request Board ("Looking For")</span>
+          </h2>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">
+            Can't find what you need? Post a request and peers with spare items can connect with you.
+          </p>
+        </div>
+        <button class="btn-sell" id="openRequestModalBtn" style="background: var(--secondary);">
+          <i class="fa-solid fa-bullhorn"></i> Post a Request
+        </button>
+      </div>
+
+      <div class="requests-grid" id="requestsGrid">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-section" id="how-it-works">
+    <div class="container">
+      <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+        <div class="hero-pill" style="margin-bottom: 0.75rem;">
+          <i class="fa-solid fa-bolt"></i> Simple & Fast
+        </div>
+        <h2 style="font-size: 2rem; font-weight: 800; color: var(--secondary);">How Campus Circle Works</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.5rem;">
+          No shipping delays, no courier fees. Direct student-to-student transactions inside your campus.
+        </p>
+      </div>
+
+      <div class="how-grid">
+        <div class="how-card">
+          <span class="how-step-num">01</span>
+          <div class="how-icon-wrap">
+            <i class="fa-solid fa-camera"></i>
+          </div>
+          <h4>1. Post or Browse</h4>
+          <p>Snap a photo of textbooks or gear you no longer need, set a fair price, and publish your ad in under 60 seconds.</p>
+        </div>
+
+        <div class="how-card">
+          <span class="how-step-num">02</span>
+          <div class="how-icon-wrap">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <h4>2. Direct Peer Chat</h4>
+          <p>Buyers connect instantly via WhatsApp or phone call. Clarify product condition and agree on convenient pickup.</p>
+        </div>
+
+        <div class="how-card">
+          <span class="how-step-num">03</span>
+          <div class="how-icon-wrap">
+            <i class="fa-solid fa-handshake"></i>
+          </div>
+          <h4>3. Hand-to-Hand Exchange</h4>
+          <p>Meet safely at the library, student cafeteria, or hostel gate. Inspect the item in person and pay via cash or bKash.</p>
+        </div>
+      </div>
+
+      <!-- Safety Banner -->
+      <div class="safety-banner" id="safety">
+        <div class="safety-content">
+          <h3>Safe Campus Exchange Guidelines</h3>
+          <p>
+            Campus Circle is designed for verified university peers. Always prioritize campus safety for smooth exchanges.
+          </p>
+        </div>
+        <div class="safety-points">
+          <div class="safety-point-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Meet at daylight in public spots</span>
+          </div>
+          <div class="safety-point-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Check item before payment</span>
+          </div>
+          <div class="safety-point-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Zero advance payment needed</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       MODALS
+       ========================================================================== -->
+
+  <!-- 1. Post Listing / Sell Modal -->
+  <div class="modal-overlay" id="sellModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-tag" style="color: var(--primary);"></i> Post an Item for Sale</h3>
+        <button class="modal-close-btn" data-close="sellModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="sellForm">
+          
+          <div class="form-group">
+            <label class="form-label" for="sellTitle">Item Title *</label>
+            <input type="text" id="sellTitle" class="form-control" placeholder="e.g. Casio fx-991EX Calculator / Halliday Resnick Physics" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="sellCategory">Category *</label>
+              <select id="sellCategory" class="form-control" required>
+                <option value="">Select Category</option>
+                <option value="books">Books & Notes</option>
+                <option value="electronics">Electronics & Gadgets</option>
+                <option value="cycles">Bicycles & Mobility</option>
+                <option value="hostel">Hostel & Room Living</option>
+                <option value="stationery">Lab Tools & Stationery</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="sellCondition">Item Condition *</label>
+              <select id="sellCondition" class="form-control" required>
+                <option value="Like New">Like New (Barely Used)</option>
+                <option value="Good" selected>Good (Functional, minor wear)</option>
+                <option value="Fair">Fair (Noticeable wear, works fine)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="sellPrice">Selling Price (BDT / ₹) *</label>
+              <input type="number" id="sellPrice" class="form-control" placeholder="e.g. 500" min="0" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="sellOriginalPrice">Original Purchase Price</label>
+              <input type="number" id="sellOriginalPrice" class="form-control" placeholder="e.g. 1100" min="0">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="sellCampus">Campus / Hall Location *</label>
+              <input type="text" id="sellCampus" class="form-control" placeholder="e.g. Hall 2 / Curzon Hall / Library" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="sellDepartment">Department / Batch</label>
+              <input type="text" id="sellDepartment" class="form-control" placeholder="e.g. CSE, 3rd Year">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sellImage">Item Photo URL (or pick sample)</label>
+            <input type="url" id="sellImage" class="form-control" placeholder="https://images.unsplash.com/..." value="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80">
+            <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn-card-action sample-img-btn" data-img="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80">📖 Book</button>
+              <button type="button" class="btn-card-action sample-img-btn" data-img="https://images.unsplash.com/photo-1594980596870-8aa52a78d8cd?auto=format&fit=crop&w=600&q=80">🔢 Calculator</button>
+              <button type="button" class="btn-card-action sample-img-btn" data-img="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=600&q=80">🚲 Cycle</button>
+              <button type="button" class="btn-card-action sample-img-btn" data-img="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80">💡 Lamp</button>
+              <button type="button" class="btn-card-action sample-img-btn" data-img="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80">🎧 Gadget</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sellDescription">Detailed Description</label>
+            <textarea id="sellDescription" class="form-control" placeholder="Specify edition, usage duration, free extras included, or pickup preference..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="sellerName">Your Name *</label>
+              <input type="text" id="sellerName" class="form-control" placeholder="e.g. Shakib Al Hasan" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="sellerPhone">Phone / WhatsApp *</label>
+              <input type="tel" id="sellerPhone" class="form-control" placeholder="e.g. +880 1700-000000" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit-form">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Publish Listing Now
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Request Item Modal -->
+  <div class="modal-overlay" id="requestModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-bullhorn" style="color: var(--primary);"></i> Post an Item Request</h3>
+        <button class="modal-close-btn" data-close="requestModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="requestForm">
+          <div class="form-group">
+            <label class="form-label" for="reqTitle">What are you looking for? *</label>
+            <input type="text" id="reqTitle" class="form-control" placeholder="e.g. Engineering Mathematics Kreyszig 10th Ed" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="reqCategory">Category *</label>
+              <select id="reqCategory" class="form-control" required>
+                <option value="books">Books & Notes</option>
+                <option value="electronics">Electronics & Gadgets</option>
+                <option value="cycles">Cycles & Mobility</option>
+                <option value="hostel">Hostel & Room Decor</option>
+                <option value="stationery">Lab Tools & Stationery</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reqUrgency">Urgency *</label>
+              <select id="reqUrgency" class="form-control" required>
+                <option value="High">Urgent (Needed within 2 days)</option>
+                <option value="Medium" selected>Moderate (Within a week)</option>
+                <option value="Low">Flexible</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="reqBudget">Your Budget (Approx)</label>
+              <input type="text" id="reqBudget" class="form-control" placeholder="e.g. 300 - 500 BDT">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reqCampus">Campus / Hostel Area</label>
+              <input type="text" id="reqCampus" class="form-control" placeholder="e.g. Central Library">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reqStudentName">Your Name & Department *</label>
+            <input type="text" id="reqStudentName" class="form-control" placeholder="e.g. Fahim, EEE 2nd Year" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reqNote">Additional Details / Notes</label>
+            <textarea id="reqNote" class="form-control" placeholder="Mention specific edition, condition preference, or preferred meeting times..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit-form">
+            <i class="fa-solid fa-paper-plane"></i> Submit Request
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Product Detail Modal -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal-container large">
+      <div class="modal-header">
+        <h3 class="modal-title" id="detailHeaderTitle">Listing Details</h3>
+        <button class="modal-close-btn" data-close="detailModal">&times;</button>
+      </div>
+      <div class="modal-body" id="detailModalBody">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Request Donated Item Modal (100% Free Items) -->
+  <div class="modal-overlay" id="donateRequestModal">
+    <div class="modal-container" style="max-width: 540px;">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-hand-holding-heart" style="color: #ec4899;"></i> Request Free Donated Item</h3>
+        <button class="modal-close-btn" data-close="donateRequestModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="background: #fdf2f8; border: 1px solid #fbcfe8; border-radius: var(--radius-sm); padding: 0.85rem; margin-bottom: 1.15rem; display: flex; align-items: center; gap: 0.75rem;">
+          <i class="fa-solid fa-gift" style="color: #ec4899; font-size: 1.5rem;"></i>
+          <div>
+            <div style="font-weight: 800; font-size: 0.95rem; color: #831843;" id="donateModalItemTitle">Item Title</div>
+            <div style="font-size: 0.8rem; color: #9d174d;">Offered by <span id="donateModalDonorName">Donor</span> (Price: ৳0 Free)</div>
+          </div>
+        </div>
+
+        <form id="donateRequestForm">
+          <input type="hidden" id="donateReqItemId">
+          
+          <div class="form-group">
+            <label class="form-label" for="donateReqName">Your Full Name & Campus ID *</label>
+            <input type="text" id="donateReqName" class="form-control" placeholder="e.g. Shakib, 2101040" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="donateReqCampus">Your Campus / Hall *</label>
+              <input type="text" id="donateReqCampus" class="form-control" placeholder="e.g. Curzon Hall / Dorm 3" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="donateReqPhone">WhatsApp / Mobile *</label>
+              <input type="tel" id="donateReqPhone" class="form-control" placeholder="017XXXXXXXX" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="donateReqReason">Why do you need this item? / Semester Course *</label>
+            <textarea id="donateReqReason" class="form-control" placeholder="Tell the donor briefly about your semester course or financial need..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit-form" style="background: linear-gradient(135deg, #db2777, #be185d);">
+            <i class="fa-solid fa-paper-plane"></i> Submit Donation Request
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Student Authentication Modal (Sign In & Sign Up) -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-container" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="authModalTitle"><i class="fa-solid fa-user-lock" style="color: var(--primary);"></i> Student Account</h3>
+        <button class="modal-close-btn" data-close="authModal">&times;</button>
+      </div>
+      <div class="modal-body" style="padding-top: 1.25rem;">
+
+        <!-- Auth Tabs -->
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab-btn active" id="tabSignInBtn">Sign In</button>
+          <button type="button" class="auth-tab-btn" id="tabSignUpBtn">Create Account</button>
+        </div>
+
+        <div id="authAlertBox" class="auth-alert" style="display: none;"></div>
+
+        <!-- 1. Sign In Form -->
+        <form id="signInForm">
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Student Email or Phone *</label>
+            <input type="text" id="loginEmail" class="form-control" placeholder="e.g. student@du.ac.bd or 017..." required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password *</label>
+            <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn-submit-form" style="margin-top: 1.25rem;">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In to Continue
+          </button>
+
+          <div class="demo-login-box">
+            <span class="demo-login-label">Quick Demo Access:</span>
+            <div class="demo-login-btns">
+              <button type="button" class="btn-demo-role" id="demoStudentBtn">
+                <i class="fa-solid fa-user-graduate"></i> Demo Student
+              </button>
+              <button type="button" class="btn-demo-role admin" id="demoAdminBtn">
+                <i class="fa-solid fa-user-shield"></i> Demo Admin
+              </button>
+            </div>
+          </div>
+
+          <p style="text-align: center; margin-top: 1.15rem; font-size: 0.85rem; color: var(--text-muted);">
+            Don't have an account? <a href="#" id="switchToSignUp" style="color: var(--primary); font-weight: 700;">Sign Up here</a>
+          </p>
+        </form>
+
+        <!-- 2. Sign Up Form -->
+        <form id="signUpForm" style="display: none;">
+          <div class="form-group">
+            <label class="form-label" for="regFullName">Full Name *</label>
+            <input type="text" id="regFullName" class="form-control" placeholder="e.g. Md. Rakibul Hasan" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="regCampus">University / Campus *</label>
+              <select id="regCampus" class="form-control" required>
+                <!-- Cloned from campus list via JS -->
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regDept">Department & Batch *</label>
+              <input type="text" id="regDept" class="form-control" placeholder="e.g. CSE, 3rd Year" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="regPhone">WhatsApp / Mobile *</label>
+              <input type="tel" id="regPhone" class="form-control" placeholder="017XXXXXXXX" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regStudentId">Student ID / Roll</label>
+              <input type="text" id="regStudentId" class="form-control" placeholder="e.g. 210512">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regEmail">Student / Personal Email *</label>
+            <input type="email" id="regEmail" class="form-control" placeholder="e.g. student@campus.edu" required>
+          </div>
+
+          <!-- Student ID / Registration Card Photo Upload Field -->
+          <div class="form-group">
+            <label class="form-label" for="regIdCardInput">Student ID Card / Registration Card Photo (Verification) *</label>
+            <div class="id-upload-area" id="idCardUploadArea">
+              <input type="file" id="regIdCardInput" accept="image/*" style="display: none;">
+              <div id="idUploadPlaceholder" style="text-align: center; padding: 1rem; cursor: pointer;">
+                <i class="fa-solid fa-id-card-clip" style="font-size: 2rem; color: var(--primary); margin-bottom: 0.35rem;"></i>
+                <div style="font-size: 0.85rem; font-weight: 700; color: var(--secondary);">Click to Upload Student ID or Reg Card</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem;">PNG, JPG, or JPEG (Used strictly for campus peer verification)</div>
+                <button type="button" class="btn-card-action" style="margin-top: 0.5rem; display: inline-block;">Browse Photo</button>
+              </div>
+              <div id="idUploadPreviewWrap" style="display: none; position: relative; text-align: center; padding: 0.65rem;">
+                <img id="idUploadPreview" src="" alt="Student ID Card Preview" style="max-height: 130px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); object-fit: contain; margin: 0 auto;">
+                <button type="button" id="removeIdPhotoBtn" class="badge-count" style="position: absolute; top: 0; right: 25%; width: 22px; height: 22px; cursor: pointer; border: none;" title="Remove Photo">&times;</button>
+                <div style="font-size: 0.775rem; color: var(--accent); font-weight: 700; margin-top: 0.35rem;">
+                  <i class="fa-solid fa-circle-check"></i> ID Card Attached Successfully
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.5rem; margin-top: 0.45rem; align-items: center;">
+              <span style="font-size: 0.75rem; color: var(--text-muted);">Quick demo:</span>
+              <button type="button" class="btn-card-action" id="useDemoIdBtn" style="font-size: 0.725rem; padding: 0.2rem 0.55rem;">Use Sample Student ID Card</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regPassword">Create Password *</label>
+            <input type="password" id="regPassword" class="form-control" placeholder="Minimum 6 characters" minlength="6" required>
+          </div>
+
+          <button type="submit" class="btn-submit-form" style="margin-top: 1.25rem;">
+            <i class="fa-solid fa-user-plus"></i> Create Student Account
+          </button>
+          <p style="text-align: center; margin-top: 1.15rem; font-size: 0.85rem; color: var(--text-muted);">
+            Already have an account? <a href="#" id="switchToSignIn" style="color: var(--primary); font-weight: 700;">Sign In here</a>
+          </p>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Approval Dashboard Modal -->
+  <div class="modal-overlay" id="adminModal">
+    <div class="modal-container admin-modal-container">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title"><i class="fa-solid fa-user-shield" style="color: var(--primary);"></i> Admin Approval Dashboard</h3>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.15rem;">Review, approve, or reject student listings, wishlist/wanted posts &amp; free item requests.</p>
+        </div>
+        <button class="modal-close-btn" data-close="adminModal">&times;</button>
+      </div>
+      <div class="modal-body" style="padding-top: 1.25rem;">
+
+        <!-- Stats Summary -->
+        <div class="admin-stats-grid" id="adminStatsGrid">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Dashboard Filter Tabs -->
+        <div class="admin-tabs" id="adminTabs">
+          <button type="button" class="admin-tab-btn active" data-admin-tab="pending">
+            <i class="fa-solid fa-hourglass-half"></i> Pending Approval <span class="tab-count" id="tabPendingCount">0</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="approved">
+            <i class="fa-solid fa-circle-check"></i> Live / Approved <span class="tab-count" id="tabApprovedCount">0</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="rejected">
+            <i class="fa-solid fa-ban"></i> Rejected <span class="tab-count" id="tabRejectedCount">0</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="users">
+            <i class="fa-solid fa-users"></i> Students <span class="tab-count" id="tabUsersCount">0</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Queue List -->
+        <div class="admin-queue-list" id="adminDashboardList">
+          <!-- Populated via app.js -->
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Student User Dashboard Modal -->
+  <div class="modal-overlay" id="userDashboardModal">
+    <div class="modal-container admin-modal-container">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title"><i class="fa-solid fa-gauge-high" style="color: var(--primary);"></i> My Student Dashboard</h3>
+          <p id="userDashSubtitle" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.15rem;">Track your posted items, wishlist requests &amp; verification status.</p>
+        </div>
+        <button class="modal-close-btn" data-close="userDashboardModal">&times;</button>
+      </div>
+      <div class="modal-body" style="padding-top: 1.25rem;">
+
+        <!-- User Stats Summary -->
+        <div class="admin-stats-grid" id="userDashStatsGrid" style="grid-template-columns: repeat(3, 1fr);">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- User Dashboard Tabs -->
+        <div class="admin-tabs" id="userDashTabs">
+          <button type="button" class="user-tab-btn active" data-user-tab="listings">
+            <i class="fa-solid fa-tags"></i> My Listings <span class="tab-count" id="userTabListingsCount">0</span>
+          </button>
+          <button type="button" class="user-tab-btn" data-user-tab="wanted">
+            <i class="fa-solid fa-clipboard-question"></i> My Wanted / Wishlist <span class="tab-count" id="userTabWantedCount">0</span>
+          </button>
+          <button type="button" class="user-tab-btn" data-user-tab="profile">
+            <i class="fa-solid fa-id-card"></i> My Profile &amp; ID
+          </button>
+        </div>
+
+        <!-- Dynamic User Dashboard Content -->
+        <div class="admin-queue-list" id="userDashList">
+          <!-- Populated via app.js -->
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-wrap">
+            <img src="images/logo.png?v=2" alt="CampusCircle Bangladesh" class="brand-logo-img-footer">
+          </div>
+          <p>
+            Campus Circle is an open student-to-student marketplace connecting college peers across Bangladesh to buy, sell, and exchange semester essentials smoothly with 0% commission.
+          </p>
+
+          <!-- Social Links with Icons -->
+          <div class="footer-social-links">
+            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://x.com" target="_blank" rel="noopener" aria-label="Twitter X"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h5>Categories</h5>
+          <ul>
+            <li><a href="#marketplace" class="cat-quick-link" data-cat="books">Textbooks & Guides</a></li>
+            <li><a href="#marketplace" class="cat-quick-link" data-cat="electronics">Calculators & Gadgets</a></li>
+            <li><a href="#marketplace" class="cat-quick-link" data-cat="cycles">Cycles & Commuting</a></li>
+            <li><a href="#marketplace" class="cat-quick-link" data-cat="hostel">Hostel Living Essentials</a></li>
+            <li><a href="#marketplace" class="cat-quick-link" data-cat="stationery">Engineering Drawing Sets</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h5>Platform</h5>
+          <ul>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#requests">Wanted Requests</a></li>
+            <li><a href="#safety">Campus Safety Guide</a></li>
+            <li><a href="#marketplace">Semester Clearance Sale</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h5>Community Support</h5>
+          <p style="font-size: 0.85rem; margin-bottom: 0.85rem;">
+            Have questions or want Campus Circle launched in your university hall?
+          </p>
+          <div style="display: flex; gap: 0.65rem;">
+            <a href="mailto:support@campuscircle.edu" class="btn-card-action" style="background:#1e293b; color:#fff; border-color:#334155;">
+              <i class="fa-solid fa-envelope"></i> Email Support
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Campus Circle Inc. All rights reserved. Empowering university students across Bangladesh.</div>
+        <div>
+          <a href="#how-it-works" style="color: #94a3b8; margin-right: 1.25rem;">Terms & Conditions</a>
+          <a href="#safety" style="color: #94a3b8;">Trust & Safety</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AI Chatbot Floating Trigger Button -->
+  <button class="chatbot-trigger-btn" id="chatbotToggleBtn" aria-label="Open CampusBot AI Assistant">
+    <span class="bot-pulse-dot"></span>
+    <i class="fa-solid fa-robot"></i>
+    <span>CampusBot AI</span>
+  </button>
+
+  <!-- AI Chatbot Window Widget -->
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div class="chat-title">
+          <h4>CampusBot AI</h4>
+          <p><span class="bot-pulse-dot" style="width: 7px; height: 7px;"></span> Online • 24/7 Campus Assistant</p>
+        </div>
+      </div>
+      <button class="chat-close-btn" id="closeChatbotBtn" aria-label="Close Chat">&times;</button>
+    </div>
+
+    <div class="chat-body" id="chatMessages">
+      <!-- Initial Bot Welcome Message -->
+      <div class="chat-msg bot">
+        👋 <strong>Hi! I'm CampusBot</strong>, your Campus Circle AI Assistant.<br>
+        Ask me anything about how this platform works, posting an ad, campus safety, or buying second-hand items!
+        
+        <div class="chat-chips" id="quickChipsContainer">
+          <button type="button" class="chat-chip" data-query="What is Campus Circle?">What is Campus Circle?</button>
+          <button type="button" class="chat-chip" data-query="How does post approval work?">Post Approval Rules</button>
+          <button type="button" class="chat-chip" data-query="How does selling work?">How to sell an item?</button>
+          <button type="button" class="chat-chip" data-query="Is it free with 0% commission?">Are there any fees?</button>
+          <button type="button" class="chat-chip" data-query="Safety guidelines for students">Safety rules</button>
+          <button type="button" class="chat-chip" data-query="Which universities are supported?">Supported universities</button>
+        </div>
+      </div>
+    </div>
+
+    <form class="chat-footer" id="chatForm">
+      <input type="text" class="chat-input" id="chatInput" placeholder="Ask anything about Campus Circle..." autocomplete="off" required>
+      <button type="submit" class="chat-send-btn" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
